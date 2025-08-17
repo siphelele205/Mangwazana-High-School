@@ -1,0 +1,57 @@
+:root {
+  --navy: #002147;
+  --lemon: #ffe26a;
+  --white: #ffffff;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: var(--navy);
+  background-color: var(--white);
+}
+
+nav.navbar {
+  background-color: var(--navy) !important;
+}
+
+.navbar-brand, .nav-link {
+  color: var(--lemon) !important;
+  transition: color 0.3s ease;
+}
+.nav-link:hover {
+  color: var(--white) !important;
+}
+
+h1, h2 {
+  font-weight: bold;
+  color: var(--navy);
+}
+
+section {
+  background-color: var(--white);
+  padding: 60px 0;
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: opacity, transform;
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Button styles */
+.btn-primary {
+  background-color: var(--lemon);
+  border-color: var(--lemon);
+  color: var(--navy);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-primary:hover {
+  background-color: var(--white);
+  transform: translateY(-3px);
+  color: var(--navy);
+}
