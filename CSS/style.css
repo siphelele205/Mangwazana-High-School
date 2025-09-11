@@ -7,11 +7,14 @@
 body {
   font-family: 'Segoe UI', sans-serif;
   color: var(--navy);
-  background-color: var(--white);
 }
 
 nav.navbar {
-  background-color: var(--navy) !important;
+  /* Glassmorphism for Navbar */
+  background: rgba(0, 33, 71, 0.6) !important; /* Semi-transparent navy */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); /* For Safari */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .navbar-brand, .nav-link {
@@ -28,12 +31,20 @@ h1, h2 {
 }
 
 section {
-  background-color: var(--white);
-  padding: 60px 0;
+  /* Glassmorphism for content sections */
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  margin-bottom: 30px; /* Add space between sections */
+
+  /* Initial state for animation */
   opacity: 0;
-  transform: translateY(20px);
-  will-change: opacity, transform;
-  animation: fadeInUp 0.8s ease-out forwards;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  padding: 60px 0;
 }
 
 @keyframes fadeInUp {
@@ -41,6 +52,12 @@ section {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Class to trigger animation on scroll */
+.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Button styles */
@@ -54,4 +71,24 @@ section {
   background-color: var(--white);
   transform: translateY(-3px);
   color: var(--navy);
+}
+
+/* Interactive animations for images */
+#staff .img-fluid, #gallery .img-fluid {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#staff .img-fluid:hover, #gallery .img-fluid:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Form input focus animation */
+.form-control {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: var(--lemon);
+  box-shadow: 0 0 0 0.25rem rgba(255, 226, 106, 0.5);
 }
